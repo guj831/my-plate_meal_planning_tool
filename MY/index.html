@@ -1,0 +1,184 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>My Plate</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <p>a meal planning tool</p>
+
+    <!-- INGREDIENT MANAGEMENT -->
+
+    <div class="ingredient-tools">
+
+        <button id="add-ingredient">
+            + Add Ingredient
+        </button>
+
+        <button id="manage-ingredients">
+            Manage Ingredients
+        </button>
+
+    </div>
+
+    <!-- /ADD INGREDIENT DIALOG -->
+
+    <dialog id="ingredient-dialog">
+
+        <h2>New Ingredient</h2>
+
+        <label for="new-name">Ingredient Name</label>
+
+        <input type="text"
+               id="new-name"
+               placeholder="e.g. Avocado">
+
+        <label for="new-category">Category</label>
+
+        <select id="new-category"></select>
+
+        <label for="new-icon">Icon (Optional)</label>
+
+        <input type="file"
+               id="new-icon"
+               accept="image/*">
+
+        <label for="new-plate-image">
+            Plate Image (Optional)
+        </label>
+
+        <input type="file"
+               id="new-plate-image"
+               accept="image/*">
+
+        <div class="dialog-buttons">
+
+            <button id="cancel-ingredient">
+                Cancel
+            </button>
+
+            <button id="save-ingredient">
+                Add Ingredient
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- MANAGE INGREDIENTS DIALOG -->
+
+    <dialog id="manage-dialog">
+
+        <h2>Manage Ingredients</h2>
+
+        <select id="manage-category"></select>
+
+        <div id="manage-list"></div>
+
+        <button id="close-manager">
+            Done
+        </button>
+
+    </dialog>
+
+
+    <!-- INGREDIENT LIBRARY -->
+
+    <nav id="categories"></nav>
+
+    <div class="library-wrapper">
+
+        <section id="ingredient-library"></section>
+
+        <section id="variant-library"></section>
+
+    </div>
+
+
+    <!-- MY PLATE -->
+
+    <main>
+
+        <div id="plate"></div>
+
+        <h1>My Plate</h1>
+
+
+        <!-- DISPLAY MODE -->
+
+        <div class="display-switch">
+
+            <button id="text-mode">Text</button>
+
+            <button id="icon-mode">Icons</button>
+
+        </div>
+
+
+        <!-- SELECTED INGREDIENTS -->
+
+        <div id="selected-list"></div>
+
+        <button id="reset">Reset Plate</button>
+
+
+        <!-- SAVE TO MEAL LOG -->
+
+        <div class="save-meal">
+
+            <input type="date" id="meal-date">
+
+            <select id="meal-type">
+
+                <option>Lunch</option>
+
+                <option>Dinner</option>
+
+            </select>
+
+            <button id="save-meal">
+                Save to Log
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- MEAL LOG -->
+
+    <section id="meal-log">
+
+        <h2>Meal Log</h2>
+
+        <div class="calendar-header">
+
+            <button id="prev-month">←</button>
+
+            <h3 id="calendar-month"></h3>
+
+            <button id="next-month">→</button>
+
+        </div>
+
+        <div id="calendar"></div>
+
+        <h3 id="log-date"></h3>
+
+        <div id="daily-meals"></div>
+
+    </section>
+
+</body>
+
+</html>

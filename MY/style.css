@@ -1,0 +1,578 @@
+
+/* =====================================
+   INGREDIENT LIBRARY
+   ===================================== */
+
+#categories,
+#ingredient-library,
+#selected-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.library-wrapper {
+    position: relative;
+}
+
+#variant-library {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 100;
+}
+
+.ingredient-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100px;
+    min-height: 100px;
+    padding: 10px;
+
+    background-color: #faf8f0;
+    border: 1px solid #deded3;
+    border-radius: 8px;
+    cursor: pointer;
+
+    text-align: center;
+}
+
+.ingredient-card img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+}
+
+.ingredient-card.selected {
+    background-color: #e4ebce;
+    border-color: #839e46;
+}
+
+#categories .active {
+    background-color: #30352d;
+    color: white;
+}
+
+
+/* =====================================
+   MY PLATE
+   ===================================== */
+
+#plate {
+    position: relative;
+
+    width: min(400px, 90vw);
+    aspect-ratio: 1 / 1;
+
+    margin: 40px auto;
+
+    border-radius: 50%;
+    border: 1px solid #dbd7c1;
+    background-color: #fffdf6;
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.plate-ingredient {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    pointer-events: none;
+}
+
+
+/* Text on plate */
+
+.plate-placeholder {
+    position: absolute;
+
+    color: #30352d;
+    font-weight: 500;
+
+    white-space: nowrap;
+    pointer-events: none;
+
+    z-index: 70;
+}
+
+
+/* =====================================
+   DISPLAY MODE SWITCH
+   ===================================== */
+
+.display-switch {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+
+    margin: 20px 0;
+}
+
+.display-switch button {
+    padding: 8px 20px;
+
+    border: 1px solid #30352d;
+    border-radius: 20px;
+
+    background-color: #faf8f0;
+    color: #30352d;
+
+    cursor: pointer;
+}
+
+.display-switch button.active {
+    background-color: #30352d;
+    color: #faf8f0;
+}
+
+
+/* TEXT MODE — Hide all food images */
+
+body[data-mode="text"] #ingredient-library img,
+body[data-mode="text"] #variant-library img,
+body[data-mode="text"] #plate img,
+body[data-mode="text"] #daily-meals img {
+    display: none !important;
+}
+
+
+/* Center ingredient names in text mode */
+
+body[data-mode="text"] .ingredient-card {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+
+/* =====================================
+   MEAL LOG
+   ===================================== */
+
+#meal-log {
+    max-width: 800px;
+    margin: 80px auto;
+    padding: 20px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#calendar {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.weekday {
+    text-align: center;
+    padding: 10px 0;
+    color: #777b6d;
+}
+
+.calendar-day {
+    min-width: 0;
+    min-height: 90px;
+    padding: 10px;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-content: start;
+    align-items: center;
+    gap: 5px;
+
+    background-color: #faf8f0;
+    border: 1px solid #deded3;
+    border-radius: 5px;
+
+    cursor: pointer;
+}
+
+.calendar-day > span:first-child {
+    width: 100%;
+    text-align: left;
+}
+
+.calendar-day:hover {
+    background-color: #f0eee5;
+}
+
+.calendar-day.selected {
+    background-color: #e4ebce;
+    border-color: #839e46;
+}
+
+
+/* Meal indicators */
+
+.meal-dot {
+    display: inline-block;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+}
+
+.breakfast {
+    background-color: #dcba64;
+}
+
+.lunch {
+    background-color: #839e46;
+}
+
+.dinner {
+    background-color: #bf5438;
+}
+
+.snack {
+    background-color: #a69abb;
+}
+
+
+/* =====================================
+   DAILY MEAL RECORDS
+   ===================================== */
+
+#daily-meals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.meal-card {
+    background-color: #faf8f0;
+    border: 1px solid #deded3;
+    border-radius: 8px;
+
+    padding: 15px;
+    text-align: center;
+}
+
+.mini-plate {
+    position: relative;
+
+    width: 150px;
+    height: 150px;
+
+    border-radius: 50%;
+    background-color: white;
+
+    box-shadow: inset 0 0 0 10px #f0eee5;
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.mini-ingredient {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.mini-plate .plate-placeholder {
+    font-size: 10px;
+}
+
+
+/* Save meal controls */
+
+.save-meal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+
+    margin: 20px 0;
+}
+
+
+/* =====================================
+   INGREDIENT MANAGEMENT BUTTONS
+   ===================================== */
+
+.ingredient-tools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+
+    gap: 10px;
+    margin: 15px 0;
+}
+
+#add-ingredient {
+    padding: 10px 20px;
+
+    background-color: #30352d;
+    color: #faf8f0;
+
+    border: 1px solid #30352d;
+    border-radius: 20px;
+
+    cursor: pointer;
+}
+
+#manage-ingredients {
+    padding: 10px 20px;
+
+    background-color: #faf8f0;
+    color: #30352d;
+
+    border: 1px solid #30352d;
+    border-radius: 20px;
+
+    cursor: pointer;
+}
+
+
+/* =====================================
+   ADD INGREDIENT DIALOG
+   ===================================== */
+
+#ingredient-dialog {
+    width: 350px;
+    max-width: 90vw;
+    max-height: 85vh;
+
+    box-sizing: border-box;
+    overflow-y: auto;
+
+    padding: 30px;
+
+    background-color: #faf8f0;
+    color: #30352d;
+
+    border: 1px solid #c9c9b5;
+    border-radius: 12px;
+
+    box-shadow: 0 10px 40px #00000020;
+}
+
+#ingredient-dialog::backdrop {
+    background-color: #00000050;
+}
+
+#ingredient-dialog label {
+    display: block;
+
+    margin-top: 18px;
+    margin-bottom: 6px;
+
+    font-size: 14px;
+}
+
+#ingredient-dialog input,
+#ingredient-dialog select {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 10px;
+
+    background-color: white;
+
+    border: 1px solid #c9c9b5;
+    border-radius: 5px;
+
+    font: inherit;
+}
+
+.dialog-buttons {
+    display: flex;
+    justify-content: flex-end;
+
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.dialog-buttons button {
+    padding: 10px 16px;
+    border-radius: 20px;
+
+    cursor: pointer;
+}
+
+#cancel-ingredient {
+    background-color: transparent;
+    color: #30352d;
+
+    border: 1px solid #30352d;
+}
+
+#save-ingredient {
+    background-color: #30352d;
+    color: white;
+
+    border: 1px solid #30352d;
+}
+
+
+/* =====================================
+   MANAGE INGREDIENTS DIALOG
+   ===================================== */
+
+#manage-dialog {
+    width: 600px;
+    max-width: 90vw;
+    max-height: 80vh;
+
+    box-sizing: border-box;
+    overflow-y: auto;
+
+    padding: 25px;
+
+    background-color: #faf8f0;
+    color: #30352d;
+
+    border: 1px solid #c9c9b5;
+    border-radius: 12px;
+}
+
+#manage-dialog::backdrop {
+    background-color: #00000050;
+}
+
+#manage-category {
+    width: 100%;
+
+    padding: 10px;
+    margin-bottom: 20px;
+
+    border: 1px solid #c9c9b5;
+    border-radius: 5px;
+}
+
+#manage-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+.manage-item {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+    padding: 15px;
+
+    background-color: #fffdf8;
+
+    border: 1px solid #c9c9b5;
+    border-radius: 8px;
+}
+
+.manage-preview {
+    width: 80px;
+    height: 80px;
+
+    object-fit: contain;
+    align-self: center;
+}
+
+.manage-item input {
+    min-width: 0;
+    padding: 8px;
+
+    border: 1px solid #c9c9b5;
+    border-radius: 5px;
+}
+
+.manage-item label {
+    font-size: 12px;
+}
+
+.manage-item button {
+    padding: 8px;
+
+    background-color: #e4ebce;
+
+    border: 1px solid #839e46;
+    border-radius: 5px;
+
+    cursor: pointer;
+}
+
+.manage-item .delete-ingredient {
+    color: #bf5438;
+
+    border-color: #bf5438;
+    background-color: transparent;
+}
+
+
+/* Manage variants */
+
+.manage-variants {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin-top: 10px;
+    padding-left: 15px;
+
+    border-left: 2px solid #839e46;
+}
+
+#close-manager {
+    margin-top: 20px;
+    padding: 10px 25px;
+
+    background-color: #30352d;
+    color: white;
+
+    border: none;
+    border-radius: 20px;
+
+    cursor: pointer;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+   ===================================== */
+
+@media (max-width: 600px) {
+
+    #meal-log {
+        padding: 8px;
+    }
+
+    .calendar-day {
+        min-height: 60px;
+        padding: 5px;
+    }
+
+    #ingredient-dialog,
+    #manage-dialog {
+        padding: 15px;
+    }
+
+    .manage-variants {
+        padding-left: 8px;
+    }
+
+}
